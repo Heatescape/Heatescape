@@ -1,76 +1,25 @@
-# Hi, I'm Tony 👋
+### Tony Huang
 
-I build AI-powered tools for real estate and productivity — turning repetitive, manual workflows into fast, automated products.
+Internal AI and Automation Lead at a Sydney property investment group. I find where a manual process is costing people time, decide whether automation, an integration or an LLM is the right answer, build it, and support it in production. Master of Information Technology (Data Analytics), UTS.
 
----
-
-## 🤖 AI Projects
-
-### [CMA Editor](https://github.com/Heatescape/cma_editor)
-> AI-assisted CMA report generator for real estate professionals
-
-A full-stack web app that automates the most time-consuming parts of producing Comparative Market Analysis reports. It scrapes comparable sales data directly from REA, extracts data from Cotality PDF uploads, auto-generates Google Maps tiles, and produces a polished PDF — all from a browser UI with no code required.
-
-**Stack:** `Python` `FastAPI` `PyMuPDF` `ReportLab` `Playwright` `Google Maps API`  
-**Key features:** REA web scraping · Cotality PDF parsing · AI-positioned map markers · Drag-and-drop comparable management · One-click PDF export
+Most of my strongest work lives in private company repositories, so this profile is the short public version of it. Portfolio with fuller write-ups: **[heatescape.github.io](https://heatescape.github.io)**
 
 ---
 
-### [VPI Facebook Bot](https://github.com/Heatescape/vpi_facebookbot)
-> GPT-powered real estate outreach automation
+#### What I have built in production
 
-A Flask dashboard that helps real estate agents reconnect with past clients via Facebook. It syncs unconditional clients from Portal Plus, scrapes Facebook profiles with Playwright, and uses GPT-4o-mini to generate personalised introduction messages in Chinese, English, or Korean.
+**Portal update automation platform** *(Python, FastAPI, Azure SQL, Azure Blob Storage)*
+A five stage pipeline (collect, extract, match, publish, notify) that ingests developer price lists and floor plans across roughly 30 source formats and publishes to a live public property portal. Runs unattended on a schedule with a web dashboard for manual control and human review. Every write to live data is audit logged; low risk publishes automatically and high risk routes to a human review queue; a concurrency guard re-validates the source immediately before writing. Hybrid extraction: rules first, an LLM fallback only where rules cannot read the page.
 
-**Stack:** `Python` `Flask` `OpenAI API` `Playwright` `SQLite` `pandas`  
-**Key features:** Portal Plus one-click sync · AI-personalised multilingual messages · Contact deduplication · Full message history archive
+**Auto Tenant Check** *(Python, Playwright, vision OCR, GraphQL)*
+A multi stage tenant screening tool over email intake, browser automation, document extraction and credit bureau data. The first version read documents with a vision model; on the gate fields it reached about 95 percent overall, but the email field sat around 80 percent, and email is the field where one wrong character makes the record useless. Rather than tune the brittle path I reverse engineered the portal's underlying GraphQL API and moved those fields onto structured data, removing the transcription error by construction.
 
----
-
-## 🚀 Other Projects
-
-### [Dazi](https://github.com/Heatescape/Dazi)
-> Activity matching for Sydney's Chinese community
-
-A mobile-first web app where users post and join local activities (mahjong, sports, BBQs) and get matched in minutes. Features real-time chat, emoji map markers via Mapbox, OTP phone login, and concurrent-safe seat management.
-
-**Stack:** `Next.js 14` `TypeScript` `Supabase` `Mapbox GL JS` `Vercel`
+**Agentic voice assistant inside our CRM** *(ASP.NET Core, .NET MAUI, Gemini, Azure SQL)* — feature complete, pending compliance sign off
+A tool calling agent (not vector retrieval) that turns spoken or typed English/Chinese into typed queries over roughly a dozen deterministic tools against SQL. The agent loop is bounded, every tool call is traced with its arguments and a result summary, and the query identity comes from the authenticated session so the model can never act as another user.
 
 ---
 
-### [Mission Control](https://github.com/Heatescape/mission-control)
-> OpenClaw Mission Control Dashboard
+#### Working languages
+Python, C#/.NET, SQL, TypeScript. I ship most of my code with AI coding assistants (Claude Code, Copilot, Cursor) and review every generated change before it reaches production.
 
-A dark-themed operations dashboard for managing agents, tasks, projects, and pipelines — built as a static-export Next.js app deployable to any CDN.
-
-**Stack:** `Next.js 16` `TypeScript`
-
----
-
-## 🛠 Tech Stack
-
-**Languages**  
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white)
-
-**Frameworks & Tools**  
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat&logo=openai&logoColor=white)
-
----
-
-## 📊 GitHub Stats
-
-<p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=Heatescape&show_icons=true&theme=dark&hide_border=true&count_private=true" height="150"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Heatescape&layout=compact&theme=dark&hide_border=true" height="150"/>
-</p>
-
----
-
-*Building in Sydney, Australia 🇦🇺*
+Sydney, NSW · full Australian working rights (subclass 485 to 2028), no sponsorship required.
